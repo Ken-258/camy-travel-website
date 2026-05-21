@@ -1,0 +1,131 @@
+import { useEffect, useState } from 'react';
+import teamImg from '../assets/team.jpg';
+import testimonialBg from '../assets/testimonial-bg.jpg';
+
+// Updated PlaneIcon with your SVG and the 'me-2' spacing class
+const PlaneIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-airplane me-2" viewBox="0 0 16 16">
+    <path d="M6.428 1.151C6.708.591 7.213 0 8 0s1.292.592 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849m.894.448C7.111 2.02 7 2.569 7 3v4a.5.5 0 0 1-.276.447l-5.448 2.724a.5.5 0 0 0-.276.447v.792l5.418-.903a.5.5 0 0 1 .575.41l.5 3a.5.5 0 0 1-.14.437L6.708 15h2.586l-.647-.646a.5.5 0 0 1-.14-.436l.5-3a.5.5 0 0 1 .576-.411L15 11.41v-.792a.5.5 0 0 0-.276-.447L9.276 7.447A.5.5 0 0 1 9 7V3c0-.432-.11-.979-.322-1.401C8.458 1.159 8.213 1 8 1s-.458.158-.678.599"/>
+  </svg>
+);
+
+export default function About() {
+  const testimonials = [
+    {
+      text: "This is your Testimonial quote. Give your customers the stage to tell the world how great you are!",
+      author: "Kenny"
+    },
+    {
+      text: "Excelente atendimento! A equipe nos deu todo o suporte do início ao fim da nossa viagem para a Albânia.",
+      author: "Ana Silva"
+    },
+    {
+      text: "A melhor agência de viagens em Moçambique. Transparência total nos preços e pacotes incríveis.",
+      author: "Carlos Tembe"
+    }
+  ];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+    }, 4000); 
+    return () => clearInterval(interval);
+  }, [testimonials.length]);
+
+  return (
+    <section className="py-5 bg-white">
+      <div className="container py-4">
+        
+        {/* ROW 1: Intro Text & Team Image (Restored Original Image Size) */}
+        <div className="row g-5 mb-5 align-items-center">
+          <div className="col-lg-6">
+            <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3" style={{ width: 'fit-content' }}>
+              <PlaneIcon />
+              Sobre Nós
+            </div>
+            <h2 className="display-4 fw-bold mb-4" style={{ color: '#000000' }}>
+              O Seu Parceiro de<br />Viagens de Confiança
+            </h2>
+            <p className="text-muted lead fs-6 mb-0">
+              Desde 2015 a transformar viagens de turismo e negócios em experiências perfeitas. 
+              Conte com a nossa certificação IATA/AVITUM e assistência 24/7 para viajar com total tranquilidade e conforto.
+            </p>
+          </div>
+          
+          <div className="col-lg-6">
+            {/* Image restored to its natural fluid height with the original 280px max-height limit */}
+            <img src={teamImg} alt="Camy Travel Team" className="img-fluid rounded-4 shadow-sm w-100" style={{ objectFit: 'cover', maxHeight: '280px' }} />
+          </div>
+        </div>
+
+        {/* ROW 2: Sunset/Testimonial & Cards/Button */}
+        <div className="row g-5">
+          
+          {/* Left Column: Sunset Image */}
+          <div className="col-lg-6 d-flex flex-column">
+            <div className="position-relative w-100 flex-grow-1" style={{ marginBottom: '60px' }}>
+              <img src={testimonialBg} alt="Testimonial Background" className="w-100 h-100 rounded-3" style={{ objectFit: 'cover', minHeight: '350px' }} />
+              
+              <div 
+                className="position-absolute start-50 translate-middle-x p-4 text-center text-white"
+                style={{ 
+                  backgroundColor: 'rgba(51, 126, 116, 0.95)',
+                  width: '85%',
+                  bottom: '-60px',
+                  borderRadius: '10px'
+                }}
+              >
+                <h1 className="fw-bold mb-2" style={{ fontSize: '4rem', lineHeight: '0.5', marginTop: '20px' }}>“</h1>
+                <p className="fw-semibold mb-4 small px-2" style={{ minHeight: '50px' }}>
+                  {testimonials[activeIndex].text}
+                </p>
+                <h6 className="fw-bold mb-0 text-capitalize">{testimonials[activeIndex].author}</h6>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Cards & Button */}
+          <div className="col-lg-6 d-flex flex-column">
+            
+            <div className="p-4 rounded-4 mb-4 text-center" style={{ backgroundColor: '#F4F9F8' }}>
+              {/* Icon removed */}
+              <div className="d-inline-flex align-items-center text-white px-4 py-2 rounded-3 fw-bold mb-3" style={{ backgroundColor: '#00A88F' }}>
+                Nossa Missão
+              </div>
+              <p className="text-muted mb-0 small lh-lg">
+                Oferecer soluções completas de viagens com máxima qualidade e preços competitivos. 
+                Trabalhamos com parceiros credíveis para facultar um atendimento ágil, diferenciado e eficiente, 
+                garantindo a tranquilidade que merece em cada etapa do seu trajeto.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-4 mb-4 text-center" style={{ backgroundColor: '#F4F9F8' }}>
+              {/* Icon removed */}
+              <div className="d-inline-flex align-items-center text-white px-4 py-2 rounded-3 fw-bold mb-3" style={{ backgroundColor: '#00A88F' }}>
+                Nossa Visão
+              </div>
+              <p className="text-muted mb-0 small lh-lg">
+                Ser a principal referência em serviços de viagem e pacotes turísticos em Moçambique. 
+                Primamos pela excelência, profissionalismo e responsabilidade, com o objetivo de garantir 
+                a total satisfação dos nossos clientes e contribuir para o desenvolvimento do nosso país.
+              </p>
+            </div>
+
+            <div className="mt-auto">
+              <p className="fw-semibold text-dark mb-4">
+                Com uma equipa de gestão com mais de 20 anos de experiência no sector, pautamos a nossa actuação pela integridade, eficiência e total dedicação a si.
+              </p>
+              <button className="btn rounded-pill px-4 py-2 text-white fw-medium" style={{ backgroundColor: '#00A88F' }}>
+                Conhecer a Nossa História &rarr;
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
