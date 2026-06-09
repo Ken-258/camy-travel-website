@@ -1,11 +1,5 @@
-import dest1 from '../assets/dest1.jpg'; 
-import dest2 from '../assets/dest2.jpg';
-import dest3 from '../assets/dest3.jpg';
-import dest4 from '../assets/dest4.jpg';
-import dest5 from '../assets/dest5.jpg';
-import dest6 from '../assets/dest6.jpg';
-import dest7 from '../assets/dest7.jpg';
-import dest8 from '../assets/dest8.jpg';
+import { useState, useEffect } from 'react';
+import { client, urlFor } from '../client'; 
 
 // Your official solid airplane icon
 const PlaneIcon = () => (
@@ -15,16 +9,16 @@ const PlaneIcon = () => (
 );
 
 export default function Packages() {
-  const packages = [
-    { title: "Dubai", desc: "Pacote de Férias no Dubai", price: "180.00", oldPrice: "200.00", discount: "10%", rating: "5.00 (325)", duration: "8 Noites - 9 Dias", img: dest1 },
-    { title: "Tailândia", desc: "Tour de Aventura na Tailândia", price: "290.00", oldPrice: "300.00", discount: "12%", rating: "5.00 (325)", duration: "3 Noites - 4 Dias", img: dest2 },
-    { title: "Canadá", desc: "Cascatas do Canadá", price: "100.00", oldPrice: "200.00", discount: "15%", rating: "5.00 (325)", duration: "5 Noites - 6 Dias", img: dest3 },
-    { title: "Índia", desc: "Taj Mahal na Índia", price: "200.00", oldPrice: "300.00", discount: "10%", rating: "5.00 (325)", duration: "6 Noites - 7 Dias", img: dest4 },
-    { title: "Maldivas", desc: "Escapadinha de Luxo nas Maldivas", price: "180.00", oldPrice: "200.00", discount: "10%", rating: "5.00 (325)", duration: "8 Noites - 9 Dias", img: dest5 },
-    { title: "Nepal", desc: "Descoberta da Natureza no Nepal", price: "180.00", oldPrice: "200.00", discount: "12%", rating: "5.00 (325)", duration: "8 Noites - 9 Dias", img: dest6 },
-    { title: "Colômbia", desc: "Tour Histórico Triângulo Dourado", price: "180.00", oldPrice: "200.00", discount: "15%", rating: "5.00 (325)", duration: "8 Noites - 9 Dias", img: dest7 },
-    { title: "Grécia", desc: "Descubra os Lugares Históricos", price: "180.00", oldPrice: "200.00", discount: "10%", rating: "5.00 (325)", duration: "8 Noites - 9 Dias", img: dest8 },
-  ];
+  const [packages, setPackages] = useState([]);
+
+  useEffect(() => {
+    // This query asks Sanity for all documents of type 'travelPackage'
+    const query = '*[_type == "travelPackage"]';
+    
+    client.fetch(query).then((data) => {
+      setPackages(data);
+    });
+  }, []);
 
   return (
     <section className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
@@ -56,7 +50,8 @@ export default function Packages() {
               <div 
                 className="card package-card border-0 rounded-4 overflow-hidden position-relative h-100 shadow-sm" 
                 style={{ 
-                  backgroundImage: `url(${pkg.img})`,
+                  // Here we use urlFor() to convert Sanity's image object to a real URL
+                  backgroundImage: pkg.image ? `url(${urlFor(pkg.image).url()})` : 'none',
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   minHeight: '420px',
@@ -69,38 +64,39 @@ export default function Packages() {
                   style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 100%)' }}
                 ></div>
 
-                {/* Discount Badge */}
+                {/* Discount Badge (Hardcoded for now until added to Schema) */}
                 <div className="position-absolute top-0 start-0 m-3">
                   <span className="badge bg-dark bg-opacity-75 text-white px-2 py-1 fw-medium border border-secondary border-opacity-50">
-                    {pkg.discount} OFF
+                    10% OFF
                   </span>
                 </div>
 
                 {/* Content Overlay */}
                 <div className="position-absolute bottom-0 start-0 w-100 p-3 text-white d-flex flex-column h-100 justify-content-end">
                   <h4 className="fw-bold mb-1">{pkg.title}</h4>
-                  <p className="small mb-3 text-white-50">{pkg.desc}</p>
+                  <p className="small mb-3 text-white-50">{pkg.description}</p>
                   
                   {/* Pricing Row */}
                   <div className="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-50">
-                    <div className="small">Desde <span className="fw-bold">{pkg.price} MZN</span></div>
-                    <div className="small text-decoration-line-through text-white-50">{pkg.oldPrice} MZN</div>
+                    <div className="small">Desde <span className="fw-bold">{pkg.price}</span></div>
+                    {/* Old Price hardcoded until added to schema */}
+                    <div className="small text-decoration-line-through text-white-50">200.00 MZN</div>
                   </div>
                   
-                  {/* Meta Row */}
+                  {/* Meta Row (Hardcoded until added to schema) */}
                   <div className="d-flex justify-content-between align-items-center small text-white-50">
                     <div>
                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
                         <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
                       </svg>
-                      {pkg.rating}
+                      5.00 (325)
                     </div>
                     <div>
                       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
                         <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
                         <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
                       </svg>
-                      {pkg.duration}
+                      8 Noites - 9 Dias
                     </div>
                   </div>
 
