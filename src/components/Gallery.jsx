@@ -1,9 +1,9 @@
-import dest1 from '../assets/dest1.jpg';
-import dest2 from '../assets/dest2.jpg';
-import dest3 from '../assets/dest3.jpg';
-import dest4 from '../assets/dest4.jpg';
-import dest5 from '../assets/dest5.jpg';
-import dest6 from '../assets/dest6.jpg';
+import gallery1 from '../assets/gallery1.jpg';
+import gallery2 from '../assets/gallery2.jpg';
+import gallery3 from '../assets/gallery3.jpg';
+import gallery4 from '../assets/gallery4.jpeg';
+import gallery5 from '../assets/gallery5.jpeg';
+import gallery6 from '../assets/gallery6.jpg';
 
 // Ícone de avião oficial
 const PlaneIcon = () => (
@@ -62,24 +62,24 @@ export default function Gallery() {
           
           {/* Column 1: Stacked */}
           <div className="col-md-6 col-lg-3">
-            <GalleryCard img={dest1} height="350px" />
-            <GalleryCard img={dest2} height="350px" />
+            <GalleryCard img={gallery1} height="350px" />
+            <GalleryCard img={gallery2} height="350px" />
           </div>
 
           {/* Column 2: Tall */}
           <div className="col-md-6 col-lg-3">
-            <GalleryCard img={dest3} height="724px" />
+            <GalleryCard img={gallery3} height="724px" />
           </div>
 
           {/* Column 3: Stacked */}
           <div className="col-md-6 col-lg-3">
-            <GalleryCard img={dest4} height="350px" />
-            <GalleryCard img={dest5} height="350px" />
+            <GalleryCard img={gallery4} height="350px" />
+            <GalleryCard img={gallery5} height="350px" />
           </div>
 
           {/* Column 4: Tall */}
           <div className="col-md-6 col-lg-3">
-            <GalleryCard img={dest6} height="724px" />
+            <GalleryCard img={gallery6} height="724px" />
           </div>
 
         </div>
