@@ -28,5 +28,23 @@ export const travelPackage = {
         hotspot: true, 
       },
     },
+    {
+      name: 'duration',
+      title: 'Duration',
+      type: 'string',
+      description: 'e.g., 8 Noites - 9 Dias',
+    },
+    {
+      name: 'discountPercentage',
+      title: 'Discount Percentage',
+      type: 'number',
+      description: 'Enter a number (e.g., 10). Leave blank if there is no discount.',
+    },
+    {
+      name: 'originalPrice',
+      title: 'Original Price (Before Discount)',
+      type: 'number',
+      description: 'Only required if there is a discount.',
+    },
   ],
 }
