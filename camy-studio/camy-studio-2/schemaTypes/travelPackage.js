@@ -5,46 +5,39 @@ export const travelPackage = {
   fields: [
     {
       name: 'title',
-      title: 'Package Title',
+      title: 'Title',
       type: 'string',
-      description: 'e.g., Maputo City Tour',
-    },
-    {
-      name: 'price',
-      title: 'Price',
-      type: 'string',
-      description: 'e.g., 5000 MZN',
     },
     {
       name: 'description',
-      title: 'Short Description',
+      title: 'Description',
       type: 'text',
     },
     {
       name: 'image',
-      title: 'Package Image',
+      title: 'Image',
       type: 'image',
       options: {
-        hotspot: true, 
+        hotspot: true,
       },
+    },
+    {
+      name: 'price',
+      title: 'Current Price (MZN)',
+      type: 'number',
+      description: 'The final price the customer will pay (e.g., 180)',
+    },
+    {
+      name: 'originalPrice',
+      title: 'Original Price (MZN) - Optional',
+      type: 'number',
+      description: 'The old price. If you fill this in, the website will automatically calculate and show the % OFF badge.',
     },
     {
       name: 'duration',
       title: 'Duration',
       type: 'string',
-      description: 'e.g., 8 Noites - 9 Dias',
-    },
-    {
-      name: 'discountPercentage',
-      title: 'Discount Percentage',
-      type: 'number',
-      description: 'Enter a number (e.g., 10). Leave blank if there is no discount.',
-    },
-    {
-      name: 'originalPrice',
-      title: 'Original Price (Before Discount)',
-      type: 'number',
-      description: 'Only required if there is a discount.',
-    },
+      description: 'e.g., "8 Noites - 9 Dias"',
+    }
   ],
 }
