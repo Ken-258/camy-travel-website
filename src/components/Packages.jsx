@@ -44,7 +44,6 @@ export default function Packages() {
         </div>
 
         {/* Grid Section */}
-        // Grid Section
 <div className="row g-4">
   {packages.map((pkg, index) => {
     
