@@ -5,39 +5,41 @@ export const travelPackage = {
   fields: [
     {
       name: 'title',
-      title: 'Title',
+      title: 'Package Title',
       type: 'string',
+      description: 'e.g., Maputo City Tour',
+    },
+    {
+      name: 'price',
+      title: 'Current Price',
+      type: 'number', // <-- Changed from 'string' to 'number'
+      description: 'The final price (e.g., 5000). Do not type MZN here.',
     },
     {
       name: 'description',
-      title: 'Description',
+      title: 'Short Description',
       type: 'text',
     },
     {
       name: 'image',
-      title: 'Image',
+      title: 'Package Image',
       type: 'image',
       options: {
-        hotspot: true,
+        hotspot: true, 
       },
-    },
-    {
-      name: 'price',
-      title: 'Current Price (MZN)',
-      type: 'number',
-      description: 'The final price the customer will pay (e.g., 180)',
-    },
-    {
-      name: 'originalPrice',
-      title: 'Original Price (MZN) - Optional',
-      type: 'number',
-      description: 'The old price. If you fill this in, the website will automatically calculate and show the % OFF badge.',
     },
     {
       name: 'duration',
       title: 'Duration',
       type: 'string',
-      description: 'e.g., "8 Noites - 9 Dias"',
-    }
+      description: 'e.g., 8 Noites - 9 Dias',
+    },
+    // We can remove discountPercentage from here since React calculates it automatically now
+    {
+      name: 'originalPrice',
+      title: 'Original Price (Before Discount)',
+      type: 'number',
+      description: 'Only required if there is a discount. Website calculates the % OFF automatically.',
+    },
   ],
 }
