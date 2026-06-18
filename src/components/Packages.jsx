@@ -44,17 +44,24 @@ export default function Packages() {
         </div>
 
         {/* Grid Section */}
-        <div className="row g-4">
-          {packages.map((pkg, index) => {
-            
-            // 1. Math calculated here automatically based on Sanity inputs
-            const hasDiscount = pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price;
-            const calculatedDiscount = hasDiscount 
-              ? Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)
-              : 0;
+        // Grid Section
+<div className="row g-4">
+  {packages.map((pkg, index) => {
+    
+    // 1. Force the Sanity data into pure numbers
+    const oldPriceNum = Number(pkg.originalPrice);
+    const currentPriceNum = Number(pkg.price);
 
-            return (
-              <div key={index} className="col-12 col-md-6 col-lg-3">
+    // 2. Safely compare the actual numbers
+    const hasDiscount = oldPriceNum > 0 && currentPriceNum > 0 && oldPriceNum > currentPriceNum;
+    
+    // 3. Calculate percentage safely
+    const calculatedDiscount = hasDiscount 
+      ? Math.round(((oldPriceNum - currentPriceNum) / oldPriceNum) * 100)
+      : 0;
+
+    return (
+      <div key={index} className="col-12 col-md-6 col-lg-3">
                 <div 
                   className="card package-card border-0 rounded-4 overflow-hidden position-relative h-100 shadow-sm" 
                   style={{ 
