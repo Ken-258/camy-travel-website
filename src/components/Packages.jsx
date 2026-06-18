@@ -45,73 +45,80 @@ export default function Packages() {
 
         {/* Grid Section */}
         <div className="row g-4">
-          {packages.map((pkg, index) => (
-            <div key={index} className="col-12 col-md-6 col-lg-3">
-              <div 
-                className="card package-card border-0 rounded-4 overflow-hidden position-relative h-100 shadow-sm" 
-                style={{ 
-                  backgroundImage: pkg.image ? `url(${urlFor(pkg.image).url()})` : 'none',
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  minHeight: '420px',
-                  cursor: 'pointer'
-                }}
-              >
-                {/* Dark Gradient Overlay */}
+          {packages.map((pkg, index) => {
+            
+            // 1. Math calculated here automatically based on Sanity inputs
+            const hasDiscount = pkg.originalPrice && pkg.price && pkg.originalPrice > pkg.price;
+            const calculatedDiscount = hasDiscount 
+              ? Math.round(((pkg.originalPrice - pkg.price) / pkg.originalPrice) * 100)
+              : 0;
+
+            return (
+              <div key={index} className="col-12 col-md-6 col-lg-3">
                 <div 
-                  className="position-absolute top-0 start-0 w-100 h-100" 
-                  style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 100%)' }}
-                ></div>
+                  className="card package-card border-0 rounded-4 overflow-hidden position-relative h-100 shadow-sm" 
+                  style={{ 
+                    backgroundImage: pkg.image ? `url(${urlFor(pkg.image).url()})` : 'none',
+                    backgroundSize: 'cover',
+                    backgroundPosition: 'center',
+                    minHeight: '420px',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {/* Dark Gradient Overlay */}
+                  <div 
+                    className="position-absolute top-0 start-0 w-100 h-100" 
+                    style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 100%)' }}
+                  ></div>
 
-                {/* Dynamic Discount Badge */}
-                {pkg.discountPercentage && (
-                  <div className="position-absolute top-0 start-0 m-3">
-                    <span className="badge bg-dark bg-opacity-75 text-white px-2 py-1 fw-medium border border-secondary border-opacity-50">
-                      {pkg.discountPercentage}% OFF
-                    </span>
-                  </div>
-                )}
+                  {/* Dynamic Discount Badge using calculated math */}
+                  {hasDiscount && (
+                    <div className="position-absolute top-0 start-0 m-3">
+                      <span className="badge bg-dark bg-opacity-75 text-white px-2 py-1 fw-medium border border-secondary border-opacity-50">
+                        {calculatedDiscount}% OFF
+                      </span>
+                    </div>
+                  )}
 
-                {/* Content Overlay */}
-                <div className="position-absolute bottom-0 start-0 w-100 p-3 text-white d-flex flex-column h-100 justify-content-end">
-                  <h4 className="fw-bold mb-1">{pkg.title}</h4>
-                  <p className="small mb-3 text-white-50">{pkg.description}</p>
-                  
-                  {/* Pricing Row */}
-                  <div className="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-50">
-                    <div className="small">Desde <span className="fw-bold">{pkg.price}</span></div>
+                  {/* Content Overlay */}
+                  <div className="position-absolute bottom-0 start-0 w-100 p-3 text-white d-flex flex-column h-100 justify-content-end">
+                    <h4 className="fw-bold mb-1">{pkg.title}</h4>
+                    <p className="small mb-3 text-white-50">{pkg.description}</p>
                     
-                    {/* Dynamic Old Price */}
-                    {pkg.originalPrice && (
-                      <div className="small text-decoration-line-through text-white-50">
-                        {pkg.originalPrice} MZN
+                    {/* Pricing Row */}
+                    <div className="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-50">
+                      <div className="small">Desde <span className="fw-bold">{pkg.price} MZN</span></div>
+                      
+                      {/* Dynamic Old Price */}
+                      {pkg.originalPrice && (
+                        <div className="small text-decoration-line-through text-white-50">
+                          {pkg.originalPrice} MZN
+                        </div>
+                      )}
+                    </div>
+                    
+                    {/* Meta Row */}
+                    <div className="d-flex justify-content-between align-items-center small text-white-50">
+                      <div>
+                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
+                          <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                        </svg>
+                        5.00 (325)
                       </div>
-                    )}
-                  </div>
-                  
-                  {/* Meta Row */}
-                  <div className="d-flex justify-content-between align-items-center small text-white-50">
-                    <div>
-                       <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
-                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
-                      </svg>
-                      {/* Assuming rating and reviews will be added to schema later, leaving hardcoded for now or mapping if you added them */}
-                      5.00 (325)
+                      <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
+                          <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
+                          <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
+                        </svg>
+                        {pkg.duration}
+                      </div>
                     </div>
-                    <div>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
-                        <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
-                        <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/>
-                      </svg>
-                      {/* Dynamic Duration */}
-                      {pkg.duration}
-                    </div>
-                  </div>
 
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         
       </div>
