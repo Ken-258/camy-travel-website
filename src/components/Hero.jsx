@@ -1,10 +1,33 @@
+import {seState, useEffect} from 'react';
+import {client,urlFor} from '../client';
 import maputoBg from '../assets/maputo-bg.jpg';
 import pack1 from '../assets/pack1.jpg';
 import pack2 from '../assets/pack2.jpg';
 import pack3 from '../assets/pack3.jpg';
 import phoneIcon from '../assets/phone-icon.png';
+import { Form } from 'react-router-dom';
 
 export default function Hero() {
+
+  const [flyers, setFlyers] = useState([]);
+
+  // 2. Fetch and filter flyers by date
+  useEffect(() => {
+    const query = '*[_type == "heroFlyer"]';
+    
+    client.fetch(query).then((data) => {
+      const now = new Date();
+      
+      const validFlyers = data.filter((flyer) => {
+        const isStarted = !flyer.startDate || new Date(flyer.startDate) <= now;
+        const isNotExpired = !flyer.endDate || new Date(flyer.endDate) >= now;
+        return isStarted && isNotExpired;
+      });
+
+      setFlyers(validFlyers);
+    });
+  }, []);
+
   return (
     <section className="hero-section" style={{ backgroundImage: `url(${maputoBg})` }}>
       <div className="hero-overlay"></div>
@@ -72,16 +95,33 @@ export default function Hero() {
           <div className="col-lg-5 mt-5 mt-lg-0">
             <div id="heroCarousel" className="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
               <div className="carousel-inner shadow-lg rounded">
-                <div className="carousel-item active">
-                  {/* Kept your exact carousel-img class and appended a height modifier */}
-                  <img src={pack1} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 1" />
-                </div>
-                <div className="carousel-item">
-                  <img src={pack2} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 2" />
-                </div>
-                <div className="carousel-item">
-                  <img src={pack3} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 3" />
-                </div>
+                
+                {/* 3. Render dynamic flyers OR fallback to static images */}
+                {flyers.length > 0 ? (
+                  flyers.map((flyer, index) => (
+                    <div key={flyer._id || index} className={`carousel-item ${index === 0 ? 'active' : ''}`}>
+                      <img 
+                        src={urlFor(flyer.image).url()} 
+                        className="d-block w-100 carousel-img custom-height-override" 
+                        alt={flyer.title || `Promo Flyer ${index + 1}`} 
+                      />
+                    </div>
+                  ))
+                ) : (
+                  <>
+                    {/* Kept your exact static fallback if Sanity is empty */}
+                    <div className="carousel-item active">
+                      <img src={pack1} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 1" />
+                    </div>
+                    <div className="carousel-item">
+                      <img src={pack2} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 2" />
+                    </div>
+                    <div className="carousel-item">
+                      <img src={pack3} className="d-block w-100 carousel-img custom-height-override" alt="Pacote 3" />
+                    </div>
+                  </>
+                )}
+
               </div>
             </div>
           </div>
