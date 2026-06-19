@@ -1,11 +1,11 @@
-import {seState, useEffect} from 'react';
+import {useState, useEffect} from 'react';
 import {client,urlFor} from '../client';
 import maputoBg from '../assets/maputo-bg.jpg';
 import pack1 from '../assets/pack1.jpg';
 import pack2 from '../assets/pack2.jpg';
 import pack3 from '../assets/pack3.jpg';
 import phoneIcon from '../assets/phone-icon.png';
-import { Form } from 'react-router-dom';
+
 
 export default function Hero() {
 
