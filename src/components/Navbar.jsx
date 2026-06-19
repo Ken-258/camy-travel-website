@@ -17,11 +17,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav className={`navbar navbar-expand-lg fixed-top ${scrolled ? 'scrolled py-2 shadow-sm bg-white' : 'navbar-dark bg-transparent py-3'}`} style={{ transition: 'all 0.3s ease-in-out' }}>
+    <nav className={`navbar navbar-expand-lg fixed-top ${scrolled ? 'scrolled shadow-sm bg-white rounded-pill mt-4 mx-auto floating-nav' : 'navbar-dark bg-transparent pt-4 pb-5'}`} style={{ transition: 'all 0.4s ease-in-out' }}>
       <div className="container">
         <a className="navbar-brand" href="#">
           {/* Added responsive-logo class */}
-          <img src={logo} alt="Camy Travel" className="responsive-logo" style={{ objectFit: 'contain' }} />
+          <img src={logo} alt="Camy Travel" className={`responsive-logo ${scrolled ? 'scrolled-logo' : ''}`} style={{ objectFit: 'contain' }} />
         </a>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span className="navbar-toggler-icon"></span>
@@ -69,7 +69,46 @@ export default function Navbar() {
             height: 60px; /* Prevents navbar from being massive on phones */
           }
         }
-      `}</style>
+              /* Floating Nav Scrolled State fixes */
+.floating-nav {
+  width: 85% !important;
+  max-width: 1200px;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  padding-left: 30px !important;
+  padding-right: 30px !important;
+}
+
+/* Logo smooth shrink on scroll */
+.responsive-logo {
+  height: 100px;
+  transition: height 0.4s ease;
+}
+.scrolled-logo {
+  height: 55px !important;
+}
+
+@media (max-width: 991px) {
+  .floating-nav {
+    width: 95% !important;
+    border-radius: 25px !important;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-logo {
+    height: 60px;
+  }
+  .scrolled-logo {
+    height: 45px !important;
+  }
+}
+
+        
+      `}
+      </style>
     </nav>
   );
 }

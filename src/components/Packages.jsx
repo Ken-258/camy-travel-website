@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { client, urlFor } from '../client'; 
 
-// Your official solid airplane icon
+// Scaled down airplane icon (18x18) to match the Hero and About sections
 const PlaneIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-airplane me-2" viewBox="0 0 16 16">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" className="bi bi-airplane me-2" viewBox="0 0 16 16">
     <path d="M6.428 1.151C6.708.591 7.213 0 8 0s1.292.592 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849m.894.448C7.111 2.02 7 2.569 7 3v4a.5.5 0 0 1-.276.447l-5.448 2.724a.5.5 0 0 0-.276.447v.792l5.418-.903a.5.5 0 0 1 .575.41l.5 3a.5.5 0 0 1-.14.437L6.708 15h2.586l-.647-.646a.5.5 0 0 1-.14-.436l.5-3a.5.5 0 0 1 .576-.411L15 11.41v-.792a.5.5 0 0 0-.276-.447L9.276 7.447A.5.5 0 0 1 9 7V3c0-.432-.11-.979-.322-1.401C8.458 1.159 8.213 1 8 1s-.458.158-.678.599"/>
   </svg>
 );
@@ -12,7 +12,6 @@ export default function Packages() {
   const [packages, setPackages] = useState([]);
 
   useEffect(() => {
-    // This query asks Sanity for all documents of type 'travelPackage'
     const query = '*[_type == "travelPackage"]';
     
     client.fetch(query).then((data) => {
@@ -25,42 +24,46 @@ export default function Packages() {
       <div className="container py-4">
         
         {/* Header Section */}
-        <div className="row align-items-end mb-5">
-          <div className="col-lg-6">
-            <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3 bg-transparent">
+        <div className="row mb-5">
+          {/* 1. Airplane pill isolated on its own line */}
+          <div className="col-12 mb-3">
+            <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 bg-transparent">
               <PlaneIcon />
-              Pacotes
+              <span className="small fw-medium">Pacotes</span>
             </div>
+          </div>
+          
+          {/* 2. Top-aligned Title */}
+          <div className="col-lg-6">
             <h2 className="display-5 fw-bold text-dark mb-0">Roteiros em Destaque</h2>
           </div>
+
+          {/* 3. Top-aligned Text and Button Container */}
           <div className="col-lg-6 d-flex flex-column align-items-lg-end mt-4 mt-lg-0 text-end">
-             <p className="text-muted mb-4 small w-75 ms-auto lh-lg text-end">
-              Os destinos mais desejados e as experiências mais completas, reunidos numa selecção exclusiva de pacotes feitos a pensar em si.
+             {/* 4. Removed 'small', 'w-75', and 'lh-lg' to match About section p styling perfectly */}
+             <p className="text-muted mb-4 text-end">
+              Explore a nossa selecção exclusiva de pacotes, criteriosamente elaborados para lhe proporcionar experiências inesquecíveis nos destinos mais deslumbrantes.
             </p>
-            <button className="btn rounded-pill px-4 py-2 text-white fw-medium shadow-sm" style={{ backgroundColor: '#00A88F' }}>
+            <button className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-medium shadow-sm">
               Ver todos os Pacotes &rarr;
             </button>
           </div>
         </div>
 
         {/* Grid Section */}
-<div className="row g-4">
-  {packages.map((pkg, index) => {
-    
-    // 1. Force the Sanity data into pure numbers
-    const oldPriceNum = Number(pkg.originalPrice);
-    const currentPriceNum = Number(pkg.price);
+        <div className="row g-4">
+          {packages.map((pkg, index) => {
+            
+            const oldPriceNum = Number(pkg.originalPrice);
+            const currentPriceNum = Number(pkg.price);
+            const hasDiscount = oldPriceNum > 0 && currentPriceNum > 0 && oldPriceNum > currentPriceNum;
+            
+            const calculatedDiscount = hasDiscount 
+              ? Math.round(((oldPriceNum - currentPriceNum) / oldPriceNum) * 100)
+              : 0;
 
-    // 2. Safely compare the actual numbers
-    const hasDiscount = oldPriceNum > 0 && currentPriceNum > 0 && oldPriceNum > currentPriceNum;
-    
-    // 3. Calculate percentage safely
-    const calculatedDiscount = hasDiscount 
-      ? Math.round(((oldPriceNum - currentPriceNum) / oldPriceNum) * 100)
-      : 0;
-
-    return (
-      <div key={index} className="col-12 col-md-6 col-lg-3">
+            return (
+              <div key={index} className="col-12 col-md-6 col-lg-3">
                 <div 
                   className="card package-card border-0 rounded-4 overflow-hidden position-relative h-100 shadow-sm" 
                   style={{ 
@@ -88,7 +91,7 @@ export default function Packages() {
 
                   {/* Content Overlay */}
                   <div className="position-absolute bottom-0 start-0 w-100 p-3 text-white d-flex flex-column h-100 justify-content-end">
-                    <h4 className="fw-bold mb-1">{pkg.title}</h4>
+                    <h5 className="fw-bold mb-1">{pkg.title}</h5>
                     <p className="small mb-3 text-white-50">{pkg.description}</p>
                     
                     {/* Pricing Row */}
@@ -104,13 +107,7 @@ export default function Packages() {
                     </div>
                     
                     {/* Meta Row */}
-                    <div className="d-flex justify-content-between align-items-center small text-white-50">
-                      <div>
-                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
-                          <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
-                        </svg>
-                        5.00 (325)
-                      </div>
+                    <div className="d-flex justify-content-end align-items-center small text-white-50">
                       <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" className="me-1 mb-1" viewBox="0 0 16 16">
                           <path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/>
@@ -128,6 +125,17 @@ export default function Packages() {
         </div>
         
       </div>
+      
+      <style>{`
+        .custom-btn-hover {
+          background-color: #00A88F;
+          transition: all 0.3s ease;
+        }
+        .custom-btn-hover:hover {
+          background-color: #004343 !important;
+          transform: translateY(-2px);
+        }
+      `}</style>
     </section>
   );
 }
