@@ -153,13 +153,7 @@ export default function Team() {
           transform: translateY(-2px);
         }
 
-        .card-hover-zoom {
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-hover-zoom:hover {
-          transform: translateY(-5px) scale(1.02);
-          box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
-        }
+        
 
         /* Hide scrollbar for a cleaner look while keeping functionality */
         .team-scroll-container::-webkit-scrollbar {
