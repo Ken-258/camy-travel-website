@@ -1,6 +1,17 @@
 import { useRef } from 'react';
-import bgImage from '../assets/maputo-bg.jpg'; // Using your port image
-import teamPlaceholder from '../assets/team.jpg';
+import bgImage from '../assets/maputo-bg.jpg';
+
+// Note: Adjust the filenames if they differ in your assets folder
+import team1 from '../assets/team1.jpg';
+import team2 from '../assets/team2.jpg';
+import team3 from '../assets/team3.jpg';
+import team4 from '../assets/team4.jpg';
+import team5 from '../assets/team5.jpg';
+import team6 from '../assets/team6.jpg';
+import team7 from '../assets/team7.jpg';
+import team8 from '../assets/team8.jpg';
+import team9 from '../assets/team9.jpg';
+import team10 from '../assets/team10.jpg';
 
 // Your official solid airplane icon
 const PlaneIcon = () => (
@@ -13,16 +24,16 @@ export default function Team() {
   const scrollRef = useRef(null);
 
   const teamData = [
-    { name: "Camaria Dulá", role: "Fundadora & Diretora Geral", img: teamPlaceholder },
-    { name: "Mauro Gouveia", role: "Gestor Comercial", img: teamPlaceholder },
-    { name: "Shirley Julaia", role: "Coordenadora de Operações", img: teamPlaceholder },
-    { name: "João Antunes", role: "Assistente Administrativo", img: teamPlaceholder },
-    { name: "Abdul R. Remane", role: "Consultor de Viagens", img: teamPlaceholder },
-    { name: "Madalena Mazive", role: "Consultora de Viagens", img: teamPlaceholder },
-    { name: "Abílio Nhantumbo", role: "Financeiro", img: teamPlaceholder },
-    { name: "Anyka Antunes", role: "Assistente Administrativa", img: teamPlaceholder },
-    { name: "Adílio Gouveia", role: "Gestor de Marketing", img: teamPlaceholder },
-    { name: "António Manhagachaia", role: "Auxiliar de Escritório", img: teamPlaceholder }
+    { name: "Camaria Dulá", role: "Fundadora & Diretora Geral", img: team1 },
+    { name: "Mauro Gouveia", role: "Gestor Comercial", img: team2 },
+    { name: "Shirley Julaia", role: "Coordenadora de Operações", img: team3 },
+    { name: "João Antunes", role: "Assistente Administrativo", img: team4 },
+    { name: "Abdul R. Remane", role: "Consultor de Viagens", img: team5 },
+    { name: "Madalena Mazive", role: "Consultora de Viagens", img: team6 },
+    { name: "Abílio Nhantumbo", role: "Financeiro", img: team7 },
+    { name: "Anyka Antunes", role: "Assistente Administrativa", img: team8 },
+    { name: "Adílio Gouveia", role: "Gestor de Marketing", img: team9 },
+    { name: "António Manhagachaia", role: "Auxiliar de Escritório", img: team10 }
   ];
 
   const scrollLeft = () => {
@@ -40,7 +51,6 @@ export default function Team() {
   return (
     <section className="position-relative" style={{ backgroundColor: '#F4F9F8' }}>
       
-      {/* Top Background Half - Dark overlay exactly like inspo */}
       <div 
         className="position-absolute top-0 start-0 w-100" 
         style={{ 
@@ -55,29 +65,35 @@ export default function Team() {
 
       <div className="container position-relative py-5" style={{ zIndex: 2 }}>
         
-        {/* Header Section */}
-        <div className="row align-items-center mb-5 pt-4">
-          
-          <div className="col-lg-6 text-white mb-4 mb-lg-0">
-            <div className="d-inline-flex align-items-center border border-light border-opacity-50 rounded-pill px-3 py-1 mb-3 text-uppercase" style={{ fontSize: '0.85rem' }}>
+        {/* ROW 1: Airplane Pill on its own row */}
+        <div className="row mb-3 pt-4">
+          <div className="col-12 text-white">
+            <div className="d-inline-flex align-items-center border border-white border-opacity-50 rounded-pill px-3 py-1 small text-uppercase fw-medium">
               <PlaneIcon />
               Nossa Equipa
             </div>
-            {/* Removed serif font override so it inherits global font */}
+          </div>
+        </div>
+
+        {/* ROW 2: Title and Paragraph aligned to the top (align-items-start) */}
+        <div className="row align-items-start mb-5">
+          
+          {/* Title on the Left */}
+          <div className="col-lg-6 text-white mb-4 mb-lg-0">
             <h2 className="display-5 fw-bold mb-0">Conheça os Nossos Especialistas</h2>
           </div>
           
+          {/* Paragraph and Buttons on the Right */}
           <div className="col-lg-6 text-white d-flex flex-column align-items-lg-end text-lg-end">
-            {/* Removed 'small' and added 'fs-6' to increase font size */}
-            <p className="mb-4 w-75 opacity-75 lh-lg fs-6">
+            <p className="mb-4 opacity-75 lh-lg" style={{ maxWidth: '90%' }}>
               Trabalhamos em conjunto com as melhores companhias aéreas e fornecedores globais para garantir que a sua experiência de viagem seja segura, confortável e inesquecível.
             </p>
             
-            <div className="d-flex gap-2">
+            <div className="d-flex gap-2 mt-auto">
               <button 
                 onClick={scrollLeft}
-                className="btn rounded-circle d-flex align-items-center justify-content-center text-white border-0 shadow-sm" 
-                style={{ width: '45px', height: '45px', backgroundColor: '#004343' }}
+                className="btn team-btn-hover rounded-circle d-flex align-items-center justify-content-center text-white border-0 shadow-sm" 
+                style={{ width: '45px', height: '45px' }}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                   <path fillRule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
@@ -85,8 +101,8 @@ export default function Team() {
               </button>
               <button 
                 onClick={scrollRight}
-                className="btn rounded-circle d-flex align-items-center justify-content-center text-white border-0 shadow-sm" 
-                style={{ width: '45px', height: '45px', backgroundColor: '#004343' }}
+                className="btn team-btn-hover rounded-circle d-flex align-items-center justify-content-center text-white border-0 shadow-sm" 
+                style={{ width: '45px', height: '45px' }}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
                   <path fillRule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
@@ -97,7 +113,6 @@ export default function Team() {
 
         </div>
 
-        {/* Scrollable Cards Container */}
         <div 
           className="d-flex team-scroll-container overflow-auto gap-4 pb-4 px-1" 
           ref={scrollRef}
@@ -106,7 +121,7 @@ export default function Team() {
           {teamData.map((member, index) => (
             <div 
               key={index} 
-              className="card border-0 rounded-4 p-3 shadow-sm flex-shrink-0" 
+              className="card border-0 rounded-4 p-3 shadow-sm flex-shrink-0 card-hover-zoom" 
               style={{ width: '320px', backgroundColor: '#ffffff', scrollSnapAlign: 'start' }}
             >
               <div className="position-relative">
@@ -119,7 +134,6 @@ export default function Team() {
               </div>
               
               <div className="card-body text-center pt-4 pb-2 px-0">
-                {/* Removed serif font override */}
                 <h5 className="fw-bold mb-1" style={{ color: '#002B36' }}>{member.name}</h5>
                 <p className="text-muted small mb-0">{member.role}</p>
               </div>
@@ -128,6 +142,34 @@ export default function Team() {
         </div>
 
       </div>
+
+      <style>{`
+        .team-btn-hover {
+          background-color: #00A88F !important;
+          transition: all 0.3s ease;
+        }
+        .team-btn-hover:hover {
+          background-color: #004343 !important;
+          transform: translateY(-2px);
+        }
+
+        .card-hover-zoom {
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover-zoom:hover {
+          transform: translateY(-5px) scale(1.02);
+          box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+
+        /* Hide scrollbar for a cleaner look while keeping functionality */
+        .team-scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+        .team-scroll-container {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
     </section>
   );
 }
