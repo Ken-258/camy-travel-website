@@ -28,7 +28,7 @@ export default function Team() {
     { name: "Mauro Gouveia", role: "Gestor Comercial", img: team2 },
     { name: "Shirley Julaia", role: "Coordenadora de Operações", img: team3 },
     { name: "João Antunes", role: "Assistente Administrativo", img: team4 },
-    { name: "Abdul R. Remane", role: "Consultor de Viagens", img: team5 },
+    { name: "Luis Manguva", role: "Consultor de Viagens", img: team5 },
     { name: "Madalena Mazive", role: "Consultora de Viagens", img: team6 },
     { name: "Abílio Nhantumbo", role: "Financeiro", img: team7 },
     { name: "Anyka Antunes", role: "Assistente Administrativa", img: team8 },
