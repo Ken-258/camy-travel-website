@@ -1,6 +1,6 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
-import ServiceHero from '../components/servicehero'; // Ensure this matches your exact file name
+import ServiceHero from "../components/ServiceHero";
 import Footer from '../components/Footer';
 import ServiceDetails from '../components/ServiceDetails';
 
