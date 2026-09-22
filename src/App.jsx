@@ -1,12 +1,21 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import Home from './pages/Home';
+import Services from './pages/Services'; // Fixed the missing slash here
 
 function App() {
   return (
-    <>
-      <Home />
-      <SpeedInsights />
-    </>
+    <Router>
+      <>
+        <SpeedInsights />
+        
+        {/* The Routes block acts as the traffic controller */}
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/services" element={<Services />} />
+        </Routes>
+      </>
+    </Router>
   );
 }
 
