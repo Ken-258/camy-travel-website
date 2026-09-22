@@ -1,16 +1,21 @@
-# React + Vite
+# ✈️ Camy Travel Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, premium, and fully responsive web application for **Camy Travel**, a premier travel advisory and logistics agency based in Mozambique. 
 
-Currently, two official plugins are available:
+This platform is designed to provide a seamless digital user experience, showcasing corporate, leisure, and event travel services through a dynamic and highly interactive interface.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Tech Stack
 
-## React Compiler
+- **Frontend Framework:** React.js (Bootstrapped with Vite)
+- **Styling & UI:** Bootstrap 5, Custom CSS, and Custom Inline SVGs
+- **Content Management:** Sanity CMS
+- **Hosting & Deployment:** Vercel
+- **Version Control:** Git & GitHub
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Key Features
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Interactive Services UI:** A custom folder-tab interface that dynamically calculates border-radii and seamlessly transitions between "Corporativo", "Lazer", and "Eventos" services.
+- **Premium Design System:** Clean typography, deep custom drop shadows, and highly optimized layouts tailored for a luxury brand aesthetic.
+- **Responsive Architecture:** Fully optimized for desktop, tablet, and mobile devices, ensuring a flawless booking and discovery experience anywhere.
+- **Dynamic Content Management:** Integrated with a headless CMS (Sanity) to allow for scalable and rapid content updates.
+- **Fast Performance:** Leveraging Vite for rapid local development and optimized production builds.
