@@ -43,8 +43,10 @@ export default function Navbar() {
               <Link className={`nav-link custom-nav-link ${location.pathname === '/services' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/services">Serviços</Link>
             </li>
             
-            {/* Kept as standard links until these pages exist */}
-            <li className="nav-item mx-2"><a className={`nav-link custom-nav-link ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} href="#">Sobre Nós</a></li>
+            <li className="nav-item mx-2">
+              <Link className={`nav-link custom-nav-link ${location.pathname === '/sobre' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/sobre">Sobre Nós</Link>
+            </li>
+            
             <li className="nav-item mx-2"><a className={`nav-link custom-nav-link ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} href="#">Consulte um Agente</a></li>
           </ul>
         </div>
@@ -119,6 +121,77 @@ export default function Navbar() {
           .scrolled-logo {
             height: 45px !important;
           }
+<<<<<<< Updated upstream
+=======
+
+          /* 1. SCROLLED STATE (White Bar) - Morph pill into rounded rectangle when open */
+          nav.scrolled:has(.navbar-collapse.show),
+          nav.scrolled:has(.navbar-collapse.collapsing) {
+            border-radius: 1.5rem !important;
+          }
+
+          /* 2. UNSCROLLED STATE (Transparent) - Make entire Navbar Glassy when open */
+          nav:not(.scrolled):has(.navbar-collapse.show),
+          nav:not(.scrolled):has(.navbar-collapse.collapsing) {
+            background-color: rgba(20, 45, 45, 0.85) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom-left-radius: 1.5rem !important;
+            border-bottom-right-radius: 1.5rem !important;
+            padding-top: 1.5rem !important;
+            padding-bottom: 1.5rem !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+          }
+
+          /* 3. FLATTEN THE INNER CONTAINER - This ensures we only see ONE rectangle */
+          .navbar-collapse {
+            background: transparent !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 0 1rem 0 !important;
+            margin-top: 1rem;
+          }
+          
+          /* 4. MOBILE LINK SPACING & TEXT ALIGNMENT */
+          .navbar-collapse .nav-link {
+            padding: 12px 16px !important;
+            margin: 4px 16px;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 600 !important;
+            border: none !important;
+            text-decoration: none !important;
+            text-align: center !important; 
+          }
+
+          /* Scrolled Link Colors */
+          nav.scrolled .navbar-collapse .nav-link {
+            color: #004343 !important;
+          }
+          nav.scrolled .navbar-collapse .nav-link:hover:not(.active) {
+            background-color: rgba(0, 168, 143, 0.1);
+            color: #00A88F !important;
+          }
+
+          /* Unscrolled Link Colors */
+          nav:not(.scrolled) .navbar-collapse .nav-link {
+            color: #ffffff !important;
+          }
+          nav:not(.scrolled) .navbar-collapse .nav-link:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.1);
+          }
+          
+          /* 5. PERFECT ACTIVE BUTTON (White text, green background, NO borders) */
+          .navbar-collapse .nav-link.active {
+            background-color: #00A88F !important; 
+            color: #ffffff !important; 
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+          }
+>>>>>>> Stashed changes
         }
       `}</style>
     </nav>
