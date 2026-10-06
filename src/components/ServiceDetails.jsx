@@ -13,7 +13,7 @@ import corpDoc from '../assets/corp-documents.jpg';
 import corpTransfer from '../assets/corp-transfer.jpg';
 import corpHotel from '../assets/corp-hotel.jpg';
 
-// Leisure Images (NEW)
+// Leisure Images
 import lazerHero from '../assets/lazer-hero-beach.jpg';
 import lazerCouple from '../assets/lazer-couple.jpg';
 import lazerSafari from '../assets/lazer-safari.jpg';
@@ -51,7 +51,6 @@ const PlaneIcon = () => (
   </svg>
 );
 
-// Toggle arrow for tabs
 const CardArrowIcon = ({ active }) => (
   <svg 
     xmlns="http://www.w3.org/2000/svg" 
@@ -98,7 +97,7 @@ export default function ServiceDetails() {
       id: 'lazer',
       title: 'Lazer',
       icon: <i className="bi bi-sun-fill fs-2 mb-2 d-block"></i>,
-      images: [lazerHero, lazerCouple, lazerSafari, lazerResort], // Assigned real leisure images
+      images: [lazerHero, lazerCouple, lazerSafari, lazerResort],
       intro: 'Chegou o momento de relaxar e colecionar memórias inesquecíveis. Seja uma escapadinha de fim de semana ou as férias de sonho com a família, tratamos de toda a logística para que a sua única preocupação seja fazer as malas e desfrutar da paisagem.',
       bullets: [
         'Passagens aéreas',
@@ -120,7 +119,7 @@ export default function ServiceDetails() {
       id: 'eventos',
       title: 'Eventos',
       icon: <i className="bi bi-calendar-star-fill fs-2 mb-2 d-block"></i>,
-      images: [dest1, dest2, dest3, dest4], // Keeping placeholders for Eventos
+      images: [dest1, dest2, dest3, dest4],
       intro: 'O sucesso de um grande evento começa numa organização impecável. A nossa equipa possui a experiência necessária para estruturar e coordenar os seus eventos institucionais, garantindo que cada detalhe logístico seja executado com rigor.',
       bullets: [
         'Organização de conferências',
@@ -132,7 +131,20 @@ export default function ServiceDetails() {
   ];
 
   const handleToggle = (id) => {
-    setActiveService(activeService === id ? null : id);
+    const isOpening = activeService !== id;
+    setActiveService(isOpening ? id : null);
+
+    // UX FIX: Smooth scroll to the clicked card if we are opening it
+    if (isOpening) {
+      setTimeout(() => {
+        const element = document.getElementById(`service-card-${id}`);
+        if (element) {
+          // 120px offset ensures it scrolls just below the fixed navbar
+          const y = element.getBoundingClientRect().top + window.scrollY - 120; 
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 50); // Tiny delay allows the DOM to render the new expanded folder first
+    }
   };
 
   const renderBulletsInColumns = (bullets) => {
@@ -169,6 +181,70 @@ export default function ServiceDetails() {
     return '1rem'; 
   };
 
+  // Helper function to render the expanded view block
+  const renderExpandedView = (isMobile) => {
+    if (!activeContent) return null;
+    
+    return (
+      <div 
+        className={`service-expanded-content folder-expand p-4 p-md-5 shadow-sm ${isMobile ? 'd-block d-md-none' : 'd-none d-md-block'}`}
+        style={isMobile ? { borderRadius: '0 0 1rem 1rem', marginTop: '-1rem', position: 'relative', zIndex: 0 } : { borderRadius: getExpandedBoxRadius() }}
+      >
+        <img 
+          src={activeContent.images[0]} 
+          alt="Service Highlight" 
+          loading="lazy"
+          decoding="async"
+          className="w-100 rounded-4 mb-4 mt-4" 
+          style={{ height: '250px', objectFit: 'cover' }} 
+        />
+
+        <h2 className="fw-bold mb-3 text-dark">{activeContent.title}</h2>
+        <p className="text-muted lh-lg mb-5">{activeContent.intro}</p>
+
+        <div className="row g-3 mb-5">
+          <div className="col-md-4">
+            <img 
+              src={activeContent.images[1]} 
+              alt="Detail 1" 
+              loading="lazy"
+              decoding="async"
+              className="w-100 rounded-4 shadow-sm" 
+              style={{ height: '150px', objectFit: 'cover' }} 
+            />
+          </div>
+          <div className="col-md-4">
+            <img 
+              src={activeContent.images[2]} 
+              alt="Detail 2" 
+              loading="lazy"
+              decoding="async"
+              className="w-100 rounded-4 shadow-sm" 
+              style={{ height: '150px', objectFit: 'cover' }} 
+            />
+          </div>
+          <div className="col-md-4">
+            <img 
+              src={activeContent.images[3]} 
+              alt="Detail 3" 
+              loading="lazy"
+              decoding="async"
+              className="w-100 rounded-4 shadow-sm" 
+              style={{ height: '150px', objectFit: 'cover' }} 
+            />
+          </div>
+        </div>
+
+        <h4 className="fw-bold mb-3 text-dark">Serviços Incluídos</h4>
+        {renderBulletsInColumns(activeContent.bullets)}
+
+        <div className="p-4 mt-4 rounded-4 shadow-sm border border-light" style={{ backgroundColor: '#ffffff' }}>
+          <p className="text-muted fst-italic mb-0 lh-lg">{activeContent.conclusion}</p>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <section className="py-5" style={{ backgroundColor: '#ffffff' }}>
       <div className="container py-4">
@@ -177,70 +253,43 @@ export default function ServiceDetails() {
           <div className="col-lg-8">
             <div className="row g-3" style={{ position: 'relative', zIndex: 10 }}>
               {servicesContent.map((service) => (
-                <div className="col-md-4" key={service.id}>
-                  
-                  <div style={{ height: '100%', paddingBottom: activeService === service.id ? '0' : '24px' }}>
-                    <div 
-                      className={`card text-center h-100 p-4 pt-5 transition-card ${activeService === service.id ? 'active-tab-card' : 'inactive-tab-card shadow-sm'}`}
-                      onClick={() => handleToggle(service.id)}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <div className="icon-container">
-                        {service.icon}
-                      </div>
-                      
-                      <h5 className="fw-bold mb-4 text-dark">{service.title}</h5>
-                      
-                      <div className="mt-auto">
-                        <div 
-                          className={`rounded-circle d-inline-flex align-items-center justify-content-center transition-card ${activeService === service.id ? 'active-circle' : 'inactive-circle'}`}
-                          style={{ width: '40px', height: '40px' }}
-                        >
-                          <CardArrowIcon active={activeService === service.id} />
+                <React.Fragment key={service.id}>
+                  {/* Added ID here so we have a target to scroll to */}
+                  <div className="col-md-4" id={`service-card-${service.id}`}>
+                    <div style={{ height: '100%', paddingBottom: activeService === service.id ? '0' : '24px' }} className="mobile-card-wrapper">
+                      <div 
+                        className={`card text-center h-100 p-4 pt-5 transition-card ${activeService === service.id ? 'active-tab-card' : 'inactive-tab-card shadow-sm'}`}
+                        onClick={() => handleToggle(service.id)}
+                        style={{ cursor: 'pointer' }}
+                      >
+                        <div className="icon-container">
+                          {service.icon}
+                        </div>
+                        
+                        <h5 className="fw-bold mb-4 text-dark">{service.title}</h5>
+                        
+                        <div className="mt-auto">
+                          <div 
+                            className={`rounded-circle d-inline-flex align-items-center justify-content-center transition-card ${activeService === service.id ? 'active-circle' : 'inactive-circle'}`}
+                            style={{ width: '40px', height: '40px' }}
+                          >
+                            <CardArrowIcon active={activeService === service.id} />
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
-
-                </div>
+                  
+                  {activeService === service.id && (
+                    <div className="col-12 d-block d-md-none mb-4">
+                      {renderExpandedView(true)}
+                    </div>
+                  )}
+                </React.Fragment>
               ))}
             </div>
 
-            {activeService && activeContent && (
-              <div 
-                className="service-expanded-content fade-in-up p-4 p-md-5 shadow-sm"
-                style={{ borderRadius: getExpandedBoxRadius() }}
-              >
-                <img 
-                  src={activeContent.images[0]} 
-                  alt="Service Highlight" 
-                  className="w-100 rounded-4 mb-4 mt-4" 
-                  style={{ height: '250px', objectFit: 'cover' }} 
-                />
-
-                <h2 className="fw-bold mb-3 text-dark">{activeContent.title}</h2>
-                <p className="text-muted lh-lg mb-5">{activeContent.intro}</p>
-
-                <div className="row g-3 mb-5">
-                  <div className="col-md-4">
-                    <img src={activeContent.images[1]} alt="Detail 1" className="w-100 rounded-4 shadow-sm" style={{ height: '150px', objectFit: 'cover' }} />
-                  </div>
-                  <div className="col-md-4">
-                    <img src={activeContent.images[2]} alt="Detail 2" className="w-100 rounded-4 shadow-sm" style={{ height: '150px', objectFit: 'cover' }} />
-                  </div>
-                  <div className="col-md-4">
-                    <img src={activeContent.images[3]} alt="Detail 3" className="w-100 rounded-4 shadow-sm" style={{ height: '150px', objectFit: 'cover' }} />
-                  </div>
-                </div>
-
-                <h4 className="fw-bold mb-3 text-dark">Serviços Incluídos</h4>
-                {renderBulletsInColumns(activeContent.bullets)}
-
-                <div className="p-4 mt-4 rounded-4 shadow-sm border border-light" style={{ backgroundColor: '#ffffff' }}>
-                  <p className="text-muted fst-italic mb-0 lh-lg">{activeContent.conclusion}</p>
-                </div>
-              </div>
-            )}
+            {renderExpandedView(false)}
           </div>
 
           <div className="col-lg-4 position-sticky" style={{ top: '120px', zIndex: 10 }}>
@@ -356,12 +405,20 @@ export default function ServiceDetails() {
           z-index: 1;
         }
 
-        .fade-in-up {
-          animation: fadeInUp 0.4s ease forwards;
+        /* NEW PREMIUM FOLDER ANIMATION */
+        .folder-expand {
+          animation: folderExpandAnim 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          transform-origin: top center;
         }
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(15px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes folderExpandAnim {
+          0% { 
+            opacity: 0; 
+            transform: translateY(-20px) scaleY(0.98);
+          }
+          100% { 
+            opacity: 1; 
+            transform: translateY(0) scaleY(1); 
+          }
         }
 
         .custom-btn-hover {
@@ -371,6 +428,18 @@ export default function ServiceDetails() {
         .custom-btn-hover:hover {
           background-color: #004343 !important;
           transform: translateY(-2px);
+        }
+
+        /* MOBILE FIXES */
+        @media (max-width: 767px) {
+          .active-tab-card {
+            margin-bottom: 0 !important;
+            padding-bottom: 1.5rem !important;
+            border-radius: 1rem 1rem 0 0 !important; 
+          }
+          .mobile-card-wrapper {
+            padding-bottom: 0 !important;
+          }
         }
       `}</style>
     </section>
