@@ -9,53 +9,60 @@ export default function SobrenoseMissionVision() {
     <section className="py-5 bg-white">
       <div className="container py-5">
         
-        <div className="text-center mb-5">
-          <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3 bg-transparent">
+        {/* Left-Aligned Header Section */}
+        <div className="mb-5">
+          <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3 bg-transparent" style={{ width: 'fit-content' }}>
             <PlaneIcon />
             <span className="small fw-medium">Estratégia e Liderança</span>
           </div>
-          <h2 className="display-5 fw-bold text-dark mb-3">Missão, Visão e Equipa de Gestão</h2>
-          <p className="text-muted small mx-auto" style={{ maxWidth: '600px' }}>
+          <h2 className="display-5 fw-bold text-dark mb-2">Missão, Visão e Equipa de Gestão</h2>
+          <p className="text-muted small mb-0">
             Diretrizes fundamentais que impulsionam o nosso compromisso com a excelência.
           </p>
         </div>
 
+        {/* Cards Row */}
         <div className="row g-4">
+          
           <div className="col-lg-4">
-            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card" style={{ backgroundColor: '#F4F9F8' }}>
-              <div className="d-inline-flex align-items-center text-white px-3 py-1 rounded-3 fw-bold mb-3 small" style={{ backgroundColor: '#00A88F' }}>
-                Visão
+            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card d-flex flex-column justify-content-between" style={{ backgroundColor: '#F4F9F8' }}>
+              <div>
+                <div className="d-inline-flex align-items-center text-white px-3 py-2 rounded-pill fw-bold mb-4 fs-6" style={{ backgroundColor: '#00A88F' }}>
+                  Visão
+                </div>
+                <p className="text-muted small mb-0 lh-lg">
+                  Tornar-se o destino principal para serviços de viagem, incluindo pacotes turísticos e serviços relacionados, primando pela qualidade, profissionalismo e responsabilidade para com o desenvolvimento do país.
+                </p>
               </div>
-              <h5 className="fw-bold text-dark mb-3">Destino Principal</h5>
-              <p className="text-muted small mb-0 lh-lg">
-                Tornar-se o destino principal para serviços de viagem, incluindo pacotes turísticos e serviços relacionados, primando pela qualidade, profissionalismo e responsabilidade para com o desenvolvimento do país.
-              </p>
             </div>
           </div>
 
           <div className="col-lg-4">
-            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card" style={{ backgroundColor: '#F4F9F8' }}>
-              <div className="d-inline-flex align-items-center text-white px-3 py-1 rounded-3 fw-bold mb-3 small" style={{ backgroundColor: '#00A88F' }}>
-                Missão
+            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card d-flex flex-column justify-content-between" style={{ backgroundColor: '#F4F9F8' }}>
+              <div>
+                <div className="d-inline-flex align-items-center text-white px-3 py-2 rounded-pill fw-bold mb-4 fs-6" style={{ backgroundColor: '#00A88F' }}>
+                  Missão
+                </div>
+                <p className="text-muted small mb-0 lh-lg">
+                  Ser uma agência para todos os serviços relacionados com viagens e turismo, com excelente qualidade a preço competitivo, utilizando fornecedores credíveis e facultando um atendimento ágil, diferenciado e eficiente.
+                </p>
               </div>
-              <h5 className="fw-bold text-dark mb-3">Serviços Globais</h5>
-              <p className="text-muted small mb-0 lh-lg">
-                Ser uma agência para todos os serviços relacionados com viagens e turismo, com excelente qualidade a preço competitivo, utilizando fornecedores credíveis e facultando um atendimento ágil, diferenciado e eficiente.
-              </p>
             </div>
           </div>
 
           <div className="col-lg-4">
-            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card" style={{ backgroundColor: '#F4F9F8' }}>
-              <div className="d-inline-flex align-items-center text-white px-3 py-1 rounded-3 fw-bold mb-3 small" style={{ backgroundColor: '#004343' }}>
-                Liderança
+            <div className="p-4 rounded-4 h-100 shadow-sm border border-light transition-card d-flex flex-column justify-content-between" style={{ backgroundColor: '#F4F9F8' }}>
+              <div>
+                <div className="d-inline-flex align-items-center text-white px-3 py-2 rounded-pill fw-bold mb-4 fs-6" style={{ backgroundColor: '#00A88F' }}>
+                  Liderança
+                </div>
+                <p className="text-muted small mb-0 lh-lg">
+                  A equipe de gestão da Camy Travel Advisor é composta por profissionais com sólida experiência no setor de viagens e turismo, atuando há mais de 20 anos, motivados para oferecer um serviço de alta qualidade.
+                </p>
               </div>
-              <h5 className="fw-bold text-dark mb-3">Equipa de Gestão</h5>
-              <p className="text-muted small mb-0 lh-lg">
-                A equipe de gestão da Camy Travel Advisor é composta por profissionais com sólida experiência no setor de viagens e turismo, atuando há mais de 20 anos, motivados para oferecer um serviço de alta qualidade.
-              </p>
             </div>
           </div>
+
         </div>
 
       </div>

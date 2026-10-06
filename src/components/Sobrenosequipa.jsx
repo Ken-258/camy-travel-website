@@ -34,7 +34,7 @@ export default function Sobrenosequipa() {
   ];
 
   return (
-    <section className="position-relative" style={{ backgroundColor: '#F4F9F8' }}>
+    <section className="position-relative" style={{ backgroundColor: '#fffff' }}>
       
       <div 
         className="position-absolute top-0 start-0 w-100" 
@@ -60,19 +60,17 @@ export default function Sobrenosequipa() {
           </div>
         </div>
 
-        {/* ROW 2: Title and Paragraph centered or balanced for grid view */}
-        <div className="row align-items-center mb-5">
-          <div className="col-lg-8 text-white mb-3 mb-lg-0">
-            <h2 className="display-5 fw-bold mb-0">Conheça os Nossos Especialistas</h2>
-          </div>
-          <div className="col-lg-4 text-white">
+        {/* ROW 2: Title and Description stacked vertically */}
+        <div className="row mb-5">
+          <div className="col-lg-8 text-white">
+            <h2 className="display-5 fw-bold mb-3">Conheça os Nossos Especialistas</h2>
             <p className="mb-0 opacity-75 lh-lg">
               Trabalhamos em conjunto com as melhores companhias aéreas e fornecedores globais para garantir que a sua experiência de viagem seja segura, confortável e inesquecível.
             </p>
           </div>
         </div>
 
-        {/* GRID CONTAINER INSTEAD OF HORIZONTAL SCROLL */}
+        {/* GRID CONTAINER */}
         <div className="row g-4 pb-4">
           {teamData.map((member, index) => (
             <div key={index} className="col-lg-3 col-md-4 col-sm-6">

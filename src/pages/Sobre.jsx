@@ -6,6 +6,7 @@ import SobrenoseMissionVision from '../components/SobrenoseMissionVision';
 import SobrenoseValues from '../components/SobrenoseValues';
 import Sobrenosequipa from '../components/Sobrenosequipa';
 import Footer from '../components/Footer';
+import Partners from '../components/Partners';
 
 export default function Sobre() {
   return (
@@ -16,6 +17,7 @@ export default function Sobre() {
       <SobrenoseMissionVision />
       <SobrenoseValues />
       <Sobrenosequipa />
+      <Partners/>
       <Footer />
     </>
   );
