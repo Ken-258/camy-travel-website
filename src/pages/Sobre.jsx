@@ -1,7 +1,10 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import SobreNosHero from '../components/SobreNosHero';
-import SobreNosContent from '../components/SobreNosContent';
+import SobrenoseStory from '../components/SobrenoseStory';
+import SobrenoseMissionVision from '../components/SobrenoseMissionVision';
+import SobrenoseValues from '../components/SobrenoseValues';
+import Sobrenosequipa from '../components/Sobrenosequipa';
 import Footer from '../components/Footer';
 
 export default function Sobre() {
@@ -9,7 +12,10 @@ export default function Sobre() {
     <>
       <Navbar />
       <SobreNosHero />
-      <SobreNosContent />
+      <SobrenoseStory />
+      <SobrenoseMissionVision />
+      <SobrenoseValues />
+      <Sobrenosequipa />
       <Footer />
     </>
   );
