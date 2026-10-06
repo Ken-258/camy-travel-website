@@ -1,97 +1,113 @@
-import React from 'react';
-import aboutStoryImg from '../assets/dest2.jpg';
+import dest1 from '../assets/dest1.jpg';
+
+const PlaneIcon = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" className="bi bi-airplane me-2" viewBox="0 0 16 16">
+    <path d="M6.428 1.151C6.708.591 7.213 0 8 0s1.292.592 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849m.894.448C7.111 2.02 7 2.569 7 3v4a.5.5 0 0 1-.276.447l-5.448 2.724a.5.5 0 0 0-.276.447v.792l5.418-.903a.5.5 0 0 1 .575.41l.5 3a.5.5 0 0 1-.14.437L6.708 15h2.586l-.647-.646a.5.5 0 0 1-.14-.436l.5-3a.5.5 0 0 1 .576-.411L15 11.41v-.792a.5.5 0 0 0-.276-.447L9.276 7.447A.5.5 0 0 1 9 7V3c0-.432-.11-.979-.322-1.401C8.458 1.159 8.213 1 8 1s-.458.158-.678.599"/>
+  </svg>
+);
 
 export default function SobrenoseStory() {
   return (
-    <section className="py-5" style={{ backgroundColor: '#ffffff' }}>
-      <div className="container py-4">
-        
-        {/* QUEM SOMOS SECTION */}
-        <div className="row align-items-center g-5 mb-5 pb-5 border-bottom border-light">
-          <div className="col-lg-6">
-            <span className="badge rounded-pill mb-3 px-3 py-2 fw-medium" style={{ backgroundColor: 'rgba(0, 168, 143, 0.1)', color: '#00A88F' }}>
-              Quem Somos
-            </span>
-            <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem', lineHeight: '1.2' }}>
-              Uma agência de viagens dinâmica, <span style={{ color: '#00A88F' }}>credenciada e global.</span>
-            </h2>
-            <p className="text-muted lh-lg mb-4">
-              A <strong>Camy Travel Advisor</strong> é uma agência de viagens moçambicana que surgiu no mercado em 2015. Desde 2017 somos uma agência credenciada pela <strong>IATA</strong> (International Air Transport Association) e da <strong>AVITUM</strong> (Associação de Agentes de Viagens e Operadores Turísticos de Moçambique).
-            </p>
-            <p className="text-muted lh-lg mb-4">
-              Representamos em Moçambique o <em>Consolidador</em>, uma plataforma internacional de reservas que nos dá acesso a mais de 600 companhias aéreas mundiais. Apostamos na qualidade, competitividade e excelência, complementadas por um atendimento personalizado com linha de emergência 24/7.
-            </p>
-            <div className="p-4 rounded-4 border-start border-4 shadow-sm" style={{ backgroundColor: '#F4F9F8', borderColor: '#00A88F' }}>
-              <p className="text-dark fw-medium fst-italic mb-0">
-                "Mais do que conectar pessoas e lugares, criamos oportunidades, transformando as viagens de turismo ou de negócios numa ocasião prazerosa com suporte em tempo integral."
-              </p>
-            </div>
-          </div>
-          
-          <div className="col-lg-6">
-            <div className="position-relative">
-              <img 
-                src={aboutStoryImg} 
-                alt="Camy Travel Escritório" 
-                className="img-fluid rounded-4 shadow-lg w-100"
-                style={{ height: '480px', objectFit: 'cover' }}
-              />
-              <div className="position-absolute bottom-0 end-0 bg-white p-4 rounded-4 shadow-lg m-4 d-none d-sm-block border border-light">
-                <div className="d-flex align-items-center gap-3">
-                  <div className="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold fs-4" style={{ width: '60px', height: '60px', backgroundColor: '#00A88F' }}>
-                    600+
-                  </div>
-                  <div>
-                    <h5 className="fw-bold mb-0 text-dark">Companhias Aéreas</h5>
-                    <p className="text-muted small mb-0">Acesso global garantido</p>
-                  </div>
+    <>
+      {/* QUEM SOMOS */}
+      <section className="py-5 bg-white">
+        <div className="container py-5">
+          <div className="row g-5 align-items-stretch">
+            
+            <div className="col-lg-6 d-flex flex-column justify-content-between">
+              <div>
+                <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3 bg-transparent" style={{ width: 'fit-content' }}>
+                  <PlaneIcon />
+                  <span className="small fw-medium">Quem Somos</span>
                 </div>
+                
+                <h2 className="display-5 fw-bold text-dark mb-4">
+                  Agência Dinâmica, Credenciada e de Confiança Global
+                </h2>
+                
+                <p className="text-muted small mb-3 lh-lg">
+                  A <strong>Camy Travel Advisor</strong> é uma agência de viagens moçambicana que surgiu no mercado em 2015. Desde 2017 somos uma agência credenciada pela <strong>IATA</strong> (International Air Transport Association) e da <strong>AVITUM</strong> (Associação de Agentes de Viagens e Operadores Turísticos de Moçambique).
+                </p>
+                
+                <p className="text-muted small mb-4 lh-lg">
+                  Representamos em Moçambique o <em>Consolidador</em>, uma plataforma internacional de reservas que nos dá acesso a mais de 600 companhias aéreas mundiais. Apostamos na qualidade, competitividade e excelência, complementadas por um atendimento personalizado com linha telefónica de emergência disponível 24/7 e atendimento direto no seu local de trabalho quando necessário.
+                </p>
+              </div>
+
+              <div className="p-4 rounded-4 border-start border-4 shadow-sm mt-3" style={{ backgroundColor: '#F4F9F8', borderColor: '#00A88F' }}>
+                <p className="text-dark small fw-medium fst-italic mb-0">
+                  "Mais do que conectar pessoas e lugares, criamos oportunidades, transformando as viagens de turismo ou de negócios numa ocasião prazerosa com suporte em tempo integral."
+                </p>
               </div>
             </div>
+
+            <div className="col-lg-6 d-flex align-items-stretch">
+              <div className="w-100 h-100">
+                <img 
+                  src={dest1} 
+                  alt="Camy Travel Destino" 
+                  className="w-100 h-100 rounded-4 shadow-sm" 
+                  style={{ objectFit: 'cover', minHeight: '100%' }} 
+                />
+              </div>
+            </div>
+
           </div>
         </div>
+      </section>
 
-        {/* A NOSSA HISTÓRIA SECTION */}
-        <div className="row align-items-center g-5 pt-4">
-          <div className="col-lg-6 order-2 order-lg-1">
-            <div className="row g-3">
-              <div className="col-6">
-                <div className="p-4 rounded-4 text-center h-100 shadow-sm border border-light" style={{ backgroundColor: '#F4F9F8' }}>
-                  <h3 className="fw-bold mb-1" style={{ color: '#00A88F', fontSize: '2.5rem' }}>20+</h3>
-                  <p className="text-muted small fw-bold mb-0">Anos de Experiência da Fundadora</p>
+      {/* A NOSSA HISTÓRIA */}
+      <section className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
+        <div className="container py-5">
+          <div className="row g-5 align-items-stretch">
+            
+            <div className="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-between">
+              <div className="row g-3 mb-4">
+                <div className="col-6">
+                  <div className="p-4 rounded-4 text-center h-100 shadow-sm bg-white border border-light d-flex flex-column justify-content-center">
+                    <h3 className="fw-bold mb-1" style={{ color: '#00A88F', fontSize: '2.5rem' }}>20+</h3>
+                    <p className="text-muted small fw-bold mb-0">Anos de Experiência da Fundadora</p>
+                  </div>
+                </div>
+                <div className="col-6">
+                  <div className="p-4 rounded-4 text-center h-100 shadow-sm bg-white border border-light d-flex flex-column justify-content-center">
+                    <h3 className="fw-bold mb-1" style={{ color: '#00A88F', fontSize: '2.5rem' }}>10</h3>
+                    <p className="text-muted small fw-bold mb-0">Colaboradores Especializados</p>
+                  </div>
                 </div>
               </div>
-              <div className="col-6">
-                <div className="p-4 rounded-4 text-center h-100 shadow-sm border border-light" style={{ backgroundColor: '#F4F9F8' }}>
-                  <h3 className="fw-bold mb-1" style={{ color: '#00A88F', fontSize: '2.5rem' }}>10</h3>
-                  <p className="text-muted small fw-bold mb-0">Colaboradores Dedicados</p>
-                </div>
+              
+              <div className="p-4 rounded-4 bg-white shadow-sm border border-light mt-auto">
+                <p className="text-muted small mb-0 lh-lg">
+                  Fundada por <strong>Camaria Dulá</strong> (pioneira e quadro sénior por 20 anos na Dana Agency) juntamente com a coordenação de <strong>Shirley Julaia</strong> (mais de 15 anos de experiência), a Camy Travel cresceu de uma equipa inicial de 3 pessoas para uma agência conceituada e eficiente no mercado.
+                </p>
               </div>
             </div>
-            <div className="mt-4 p-4 rounded-4 bg-white shadow-sm border border-light">
-              <p className="text-muted small mb-0 lh-lg">
-                <strong>Fundada por Camaria Dulá</strong> (pioneira como consultora moçambicana na Dana Agency) juntamente com a coordenação de <strong>Shirley Julaia</strong> (mais de 15 anos de experiência), a Camy Travel cresceu de uma equipa inicial de 3 pessoas para uma agência conceituada no mercado moçambicano.
+
+            <div className="col-lg-6 order-1 order-lg-2 d-flex flex-column justify-content-between">
+              <div>
+                <div className="d-inline-flex align-items-center border border-dark rounded-pill px-3 py-1 mb-3 bg-transparent" style={{ width: 'fit-content' }}>
+                  <PlaneIcon />
+                  <span className="small fw-medium">A Nossa História</span>
+                </div>
+                
+                <h2 className="display-5 fw-bold text-dark mb-4">
+                  De um Pequeno Projeto a uma Referência Nacional
+                </h2>
+                
+                <p className="text-muted small mb-3 lh-lg">
+                  Em 2014, por insistência de familiares, amigos e da sua coordenadora, Camaria viu a oportunidade de abrir a sua própria agência. Enfrentaram vários desafios iniciais com persistência e confiança inabalável.
+                </p>
+              </div>
+              
+              <p className="text-muted small mb-0 lh-lg mt-auto">
+                Hoje, passados mais de 10 anos, orgulhamo-nos de ser uma agência sólida, reconhecida pelo dinamismo, rigor técnico e excelência de atendimento prestado a cada cliente.
               </p>
             </div>
-          </div>
 
-          <div className="col-lg-6 order-1 order-lg-2">
-            <span className="badge rounded-pill mb-3 px-3 py-2 fw-medium" style={{ backgroundColor: 'rgba(0, 168, 143, 0.1)', color: '#00A88F' }}>
-              A Nossa História
-            </span>
-            <h2 className="fw-bold text-dark mb-4" style={{ fontSize: '2.5rem', lineHeight: '1.2' }}>
-              De uma pequena equipa a uma <span style={{ color: '#00A88F' }}>referência no setor.</span>
-            </h2>
-            <p className="text-muted lh-lg mb-4">
-              Em 2014, por insistência de familiares, amigos e da sua equipa, Camaria viu a oportunidade de abrir a sua própria agência. Enfrentaram vários desafios com persistência e confiança.
-            </p>
-            <p className="text-muted lh-lg mb-0">
-              Hoje, passados mais de 10 anos, orgulhamo-nos de ser uma agência reconhecida pela dinâmica, eficiência e profissionalismo inabalável perante cada cliente.
-            </p>
           </div>
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
