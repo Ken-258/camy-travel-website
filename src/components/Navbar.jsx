@@ -41,7 +41,10 @@ export default function Navbar() {
               <Link className={`nav-link custom-nav-link ${location.pathname === '/services' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/services">Serviços</Link>
             </li>
             
-            <li className="nav-item mx-2"><a className={`nav-link custom-nav-link ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} href="#">Sobre Nós</a></li>
+            <li className="nav-item mx-2">
+              <Link className={`nav-link custom-nav-link ${location.pathname === '/sobre' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/sobre">Sobre Nós</Link>
+            </li>
+            
             <li className="nav-item mx-2"><a className={`nav-link custom-nav-link ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} href="#">Consulte um Agente</a></li>
           </ul>
         </div>
