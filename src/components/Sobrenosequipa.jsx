@@ -34,7 +34,7 @@ export default function Sobrenosequipa() {
   ];
 
   return (
-    <section className="position-relative" style={{ backgroundColor: '#fffff' }}>
+    <section className="position-relative" style={{ backgroundColor: '#f4f9f8' }}>
       
       <div 
         className="position-absolute top-0 start-0 w-100" 
