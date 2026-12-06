@@ -25,7 +25,7 @@ export default function ContactContent() {
                 </svg>
               </div>
               <h4 className="fw-bold mb-2">Phone:</h4>
-              <p className="mb-0 opacity-75">+258 84 6020169</p>
+              <p className="mb-0 opacity-75">+258 84 319 4150</p>
             </div>
           </div>
 
@@ -38,7 +38,7 @@ export default function ContactContent() {
                 </svg>
               </div>
               <h4 className="fw-bold mb-2">Email Address:</h4>
-              <p className="mb-0 opacity-75">info@camytravel.co.mz</p>
+              <p className="mb-0 opacity-75">reservations@camytravel.co.mz</p>
             </div>
           </div>
 

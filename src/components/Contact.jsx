@@ -75,7 +75,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h5 className="fw-bold mb-1">Se Precisar de ajuda</h5>
-                    <p className="mb-0 opacity-75">+258 84 6020169</p>
+                    <p className="mb-0 opacity-75">+258 84 319 4150</p>
                   </div>
                 </div>
 
@@ -88,7 +88,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h5 className="fw-bold mb-1">Endereço de Email</h5>
-                    <p className="mb-0 opacity-75">info@camytravel.co.mz</p>
+                    <p className="mb-0 opacity-75">reservations@camytravel.co.mz</p>
                   </div>
                 </div>
                 

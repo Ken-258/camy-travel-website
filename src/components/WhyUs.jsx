@@ -25,7 +25,7 @@ export default function WhyUs() {
     {
       number: "03",
       title: "Suporte ao Cliente 24/7",
-      desc: "Atendimento altamente personalizado que inclui uma linha de emergência 24/7, indo até ao seu local de trabalho se necessário.",
+      desc: "Atendimento altamente personalizado que inclui uma linha de emergência 24/7.",
       isDark: true
     },
     {
