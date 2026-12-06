@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import teamImg from '../assets/team.jpg';
 import testimonialBg from '../assets/testimonial-bg.jpg';
+import { Link } from 'react-router-dom';
 
 // 1. Scaled down the airplane icon to 18x18 to match Hero
 const PlaneIcon = () => (
@@ -121,14 +122,27 @@ export default function About() {
               </p>
             </div>
 
+            <div className="p-3 rounded-4 mb-3 text-center" style={{ backgroundColor: '#F4F9F8' }}>
+              <div className="d-inline-flex align-items-center text-white px-3 py-1 rounded-3 fw-bold mb-2 small" style={{ backgroundColor: '#00A88F' }}>
+                Nossos Valores
+              </div>
+              {/* Removed lh-lg to compact text */}
+              <p className="text-muted mb-0 small">
+                Pautamos a nossa actuação pela qualidade, integridade e responsabilidade, garantindo um atendimento marcado pelo profissionalismo e pela eficiência em cada viagem.
+              </p>
+            </div>
+
             <div className="mt-auto pt-2">
               {/* 10. Removed fs-5 from text, scaled button down to match Hero */}
               <p className="fw-normal text-dark mb-3 small">
                 Com uma equipa de gestão com mais de 20 anos de experiência no sector, pautamos a nossa actuação pela integridade, eficiência e total dedicação a si.
               </p>
-              <button className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-medium shadow-sm">
-                Conhecer a Nossa História &rarr;
-              </button>
+              <Link
+  to="/sobre"
+  className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-medium shadow-sm d-inline-block text-decoration-none"
+>
+  Conhecer a Nossa História &rarr;
+</Link>
             </div>
 
           </div>

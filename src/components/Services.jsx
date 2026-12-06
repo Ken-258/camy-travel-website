@@ -11,7 +11,7 @@ export default function Services() {
   const servicesData = [
     {
       title: "Passagens Aéreas",
-      desc: "As melhores rotas e tarifas do mercado para conectar você ao seu próximo destino.",
+      desc: "Selecionamos as melhores rotas e tarifas do mercado para ligar o seu percurso aos principais destinos nacionais e internacionais com comodidade.",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="#004343" className="bi bi-ticket-detailed" viewBox="0 0 16 16">
           <path d="M4 5.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m0 5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M5 7a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2z"/>
@@ -21,7 +21,7 @@ export default function Services() {
     },
     {
       title: "Tramitação de vistos",
-      desc: "Simplificamos a burocracia. Orientação completa e segura para facilitar a aprovação do seu visto.",
+      desc: "Simplificamos todo o processo burocrático com orientação completa, rigorosa e segura para facilitar a aprovação do seu visto.",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="none" stroke="#004343" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -34,7 +34,7 @@ export default function Services() {
     },
     {
       title: "Obtenção de Passaportes",
-      desc: "Agilizamos todo o processo para que tenha o seu documento de viagem sem dores de cabeça.",
+      desc: "Asseguramos todo o acompanhamento administrativo para que obtenha o seu documento de viagem com rapidez, segurança e total tranquilidade.",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="#004343" className="bi bi-passport" viewBox="0 0 16 16">
           <path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 8a2 2 0 1 1 4 0 2 2 0 0 1-4 0m-.5 4a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1z"/>
@@ -44,7 +44,7 @@ export default function Services() {
     },
     {
       title: "Reserva de Hotéis",
-      desc: "O conforto que você merece com opções perfeitas para o seu estilo e orçamento.",
+      desc: "Garantimos o alojamento ideal para a sua estadia, com opções selecionadas à medida do seu estilo, localização e orçamento.",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="none" stroke="#004343" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
           <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16" />
@@ -111,12 +111,7 @@ export default function Services() {
                 {/* Standardized small text-muted paragraphs without lh-lg */}
                 <p className="text-muted small mb-4 flex-grow-1">{svc.desc}</p>
                 {/* Standardized custom-btn-hover bottom buttons */}
-                <button 
-                  className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-medium shadow-sm mt-auto text-start" 
-                  style={{ width: 'fit-content' }}
-                >
-                  Saber Mais &rarr;
-                </button>
+                
               </div>
             </div>
           ))}

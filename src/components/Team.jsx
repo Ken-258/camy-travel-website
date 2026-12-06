@@ -31,7 +31,6 @@ export default function Team() {
     { name: "Luis Manguva", role: "Consultor de Viagens", img: team5 },
     { name: "Madalena Mazive", role: "Consultora de Viagens", img: team6 },
     { name: "Abílio Nhantumbo", role: "Financeiro", img: team7 },
-    { name: "Anyka Antunes", role: "Assistente Administrativa", img: team8 },
     { name: "Adílio Gouveia", role: "Gestor de Marketing", img: team9 },
     { name: "António Manhagachaia", role: "Auxiliar de Escritório", img: team10 }
   ];
@@ -86,7 +85,7 @@ export default function Team() {
           {/* Paragraph and Buttons on the Right */}
           <div className="col-lg-6 text-white d-flex flex-column align-items-lg-end text-lg-end">
             <p className="mb-4 opacity-75 lh-lg" style={{ maxWidth: '90%' }}>
-              Trabalhamos em conjunto com as melhores companhias aéreas e fornecedores globais para garantir que a sua experiência de viagem seja segura, confortável e inesquecível.
+              Por detrás de cada viagem bem-sucedida está uma equipa dedicada, próxima e atenta aos detalhes. Os nossos especialistas acompanham cada etapa do seu percurso desde o planeamento inicial até ao regresso com profissionalismo, transparência e total disponibilidade para garantir que viaja com tranquilidade.
             </p>
             
             <div className="d-flex gap-2 mt-auto">
