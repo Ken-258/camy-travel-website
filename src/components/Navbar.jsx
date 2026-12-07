@@ -45,17 +45,14 @@ export default function Navbar() {
               <Link className={`nav-link custom-nav-link ${location.pathname === '/sobre' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/sobre">Sobre Nós</Link>
             </li>
             
-            <li className="nav-item mx-2">
-  <Link className={`nav-link custom-nav-link ${location.pathname === '/contact' ? 'active' : ''} ${scrolled ? 'text-dark fw-medium' : 'text-white'}`} to="/contact">Contacte Nos</Link>
-</li>
+          
           </ul>
         </div>
         
-        <div className="d-none d-lg-block">
-          <button className="btn btn-start-now rounded-pill px-5 py-3 fw-bold shadow-sm">Start Now</button>
-        </div>
-      </div>
-
+      
+         <Link className= "btn btn-start-now rounded-pill px-5 py-3 fw-bold shadow-sm" to="/contact" >Contacte Nos</Link>
+       
+</div>
       <style>{`
         .custom-nav-link {
           transition: all 0.3s ease;

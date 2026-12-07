@@ -20,8 +20,9 @@ export default function Packages() {
   }, []);
 
   return (
-    <section className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
+    <section id="pacotes" className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
       <div className="container py-4">
+   
         
         {/* Header Section */}
         <div className="row mb-5">
