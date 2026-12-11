@@ -20,8 +20,9 @@ export default function Packages() {
   }, []);
 
   return (
-    <section className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
+    <section id="pacotes" className="py-5" style={{ backgroundColor: '#F4F9F8' }}>
       <div className="container py-4">
+   
         
         {/* Header Section */}
         <div className="row mb-5">
@@ -42,10 +43,12 @@ export default function Packages() {
           <div className="col-lg-6 d-flex flex-column align-items-lg-end mt-4 mt-lg-0 text-end">
              {/* 4. Removed 'small', 'w-75', and 'lh-lg' to match About section p styling perfectly */}
              <p className="text-muted mb-4 text-end">
-              Explore a nossa selecção exclusiva de pacotes, criteriosamente elaborados para lhe proporcionar experiências inesquecíveis nos destinos mais deslumbrantes.
+              Cada viajante tem um ritmo. Nós criamos o roteiro certo.
+
+Combine destinos, ajuste datas e viva experiências pensadas ao detalhe para si ou para o seu grupo. Fale connosco e dê o primeiro passo para a sua próxima aventura.
             </p>
             <button className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-medium shadow-sm">
-              Ver todos os Pacotes &rarr;
+              Crie o seu Roteiro &rarr;
             </button>
           </div>
         </div>

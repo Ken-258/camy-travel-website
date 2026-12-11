@@ -56,7 +56,7 @@ export default function Contact() {
               </div>
               
               <h2 className="display-4 fw-bold mb-4 lh-sm">
-                Planeie a Sua Próxima Aventura Inesquecível
+                Planeie a Sua Próxima Viagem Inesquecível
               </h2>
               
               <p className="mb-5 opacity-75 lh-lg w-100 pe-lg-4">
@@ -95,16 +95,7 @@ export default function Contact() {
               </div>
 
               {/* Buttons Row - Botão Aumentado */}
-              <div className="d-flex flex-wrap align-items-center gap-4">
-                <button className="btn rounded-pill px-5 py-3 text-white fw-medium shadow-sm d-inline-flex align-items-center gap-3 border-0 fs-5" style={{ backgroundColor: '#00A88F' }}>
-                  Contacte-nos agora
-                  <span className="d-inline-flex bg-white text-dark rounded-circle justify-content-center align-items-center" style={{ width: '28px', height: '28px' }}>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
-                      <path fillRule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
-                    </svg>
-                  </span>
-                </button>
-              </div>
+             
             </div>
           </div>
 

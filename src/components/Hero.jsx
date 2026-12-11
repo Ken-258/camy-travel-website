@@ -49,9 +49,12 @@ export default function Hero() {
             
             {/* 4. Scaled down Contact Block */}
             <div className="d-flex align-items-center mb-4">
-              <button className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-semibold me-4">
-                Explorar Destinos &rarr;
-              </button>
+              <a 
+  href="#pacotes" 
+  className="btn custom-btn-hover rounded-pill px-4 py-2 text-white fw-semibold me-4 text-decoration-none"
+>
+  Explorar Destinos &rarr;
+</a>
               <div className="d-flex align-items-center">
                 <div className="bg-white rounded-circle d-flex justify-content-center align-items-center me-3 shadow" style={{ width: '45px', height: '45px' }}>
                   <img src={phoneIcon} alt="Phone" style={{ width: '22px' }} />
@@ -63,27 +66,42 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* 5. Compacted Glass Form */}
+            {/* 5. Compacted Glass Form with Contact & Email */}
             <div className="glass-form mt-3">
               <h5 className="mb-3 fw-bold">Solicite o seu Orçamento</h5>
-              <div className="row g-2 mb-3">
-                <div className="col-md-3">
+              
+              {/* Row 1: Personal & Callback Details */}
+              <div className="row g-2 mb-2">
+                <div className="col-md-4">
                   <label className="form-label small fw-semibold mb-1">Nome</label>
                   <input type="text" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
                 </div>
-                <div className="col-md-3">
+                <div className="col-md-4">
+                  <label className="form-label small fw-semibold mb-1">Contacto</label>
+                  <input type="tel" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
+                </div>
+                <div className="col-md-4">
+                  <label className="form-label small fw-semibold mb-1">Email</label>
+                  <input type="email" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
+                </div>
+              </div>
+
+              {/* Row 2: Trip Details */}
+              <div className="row g-2 mb-3">
+                <div className="col-md-4">
                   <label className="form-label small fw-semibold mb-1">Destino</label>
                   <input type="text" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
                 </div>
-                <div className="col-md-3">
+                <div className="col-md-4">
                   <label className="form-label small fw-semibold mb-1">Viagem</label>
                   <input type="date" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
                 </div>
-                <div className="col-md-3">
+                <div className="col-md-4">
                   <label className="form-label small fw-semibold mb-1">Regresso</label>
                   <input type="date" className="form-control form-control-sm py-2" style={{ backgroundColor: 'rgba(255,255,255,0.8)', border: 'none' }} />
                 </div>
               </div>
+
               <button className="btn custom-btn-hover w-100 text-white fw-medium py-2 rounded-3">Pedir Cotação</button>
             </div>
           </div>
@@ -135,10 +153,10 @@ export default function Hero() {
           transform: translateY(-2px);
         }
 
-        /* 6. Adjusted Carousel Height */
+        /* 6. Adjusted Carousel Height to match taller form */
         @media (min-width: 992px) {
           .custom-height-override {
-            height: 600px !important; /* Reduced from 775px */
+            height: 680px !important;
             object-fit: cover;
           }
         }
