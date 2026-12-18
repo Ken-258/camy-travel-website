@@ -9,6 +9,8 @@ import partner5 from '../assets/partner-5.svg';
 import partner6 from '../assets/partner-6.svg';
 import partner7 from '../assets/partner-7.svg';
 import partner8 from '../assets/partner-8.svg';
+import partner9 from '../assets/partner-9.svg';
+import partner10 from '../assets/partner-10.png';
 
 // Standardized Plane Icon (18x18)
 const PlaneIcon = () => (
@@ -19,7 +21,7 @@ const PlaneIcon = () => (
 
 export default function Partners() {
   // Array of your logos
-  const partnerLogos = [partner1, partner2, partner3, partner4, partner5, partner6, partner7, partner8];
+  const partnerLogos = [partner1, partner2, partner3, partner4, partner5, partner6, partner7, partner8,partner9, partner10];
 
   // Duplicate the array to create the infinite scroll illusion seamlessly
   const infiniteLogos = [...partnerLogos, ...partnerLogos];
